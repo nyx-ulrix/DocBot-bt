@@ -11,7 +11,7 @@ A robot doctor that runs a small 3D hospital for robots, driven by a **behaviour
 | **AI technique** | Behaviour tree ([Panda BT Free](https://assetstore.unity.com/packages/tools/ai/panda-bt-free-33057)), NavMesh agents |
 | **Target** | WebGL (Brotli), Windows editor |
 | **Origin** | Game AI module assignment, 2022 |
-| **Live demo** | WebGL build committed in `webgl/`; hosted by the deployer (link to follow) |
+| **Live demo** | [https://docbot-bt.liewjiaen.com](https://docbot-bt.liewjiaen.com) (WebGL, desktop browser) |
 
 ![DocBot walking to a patient in the hospital](docs/media/hospital.png)
 
