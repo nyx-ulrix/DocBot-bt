@@ -11,7 +11,7 @@ A robot doctor that runs a small 3D hospital for robots, driven by a **behaviour
 | **AI technique** | Behaviour tree ([Panda BT Free](https://assetstore.unity.com/packages/tools/ai/panda-bt-free-33057)), NavMesh agents |
 | **Target** | WebGL (Brotli), Windows editor |
 | **Origin** | Game AI module assignment, 2022 |
-| **Live demo** | pending, see [Deploying](#deploying) |
+| **Live demo** | WebGL build committed in `webgl/`; hosted by the deployer (link to follow) |
 
 ![DocBot walking to a patient in the hospital](docs/media/hospital.png)
 
@@ -43,7 +43,17 @@ The HUD shows DocBot's current task (top right), plus the patient count, stock a
 
 ## Demo
 
-> A screen recording of the WebGL build will go in `docs/media/` (`demo.mp4`, `demo.gif`). It needs the WebGL build, which needs a Unity Editor install (see [Building and running](#building-and-running)). The screenshot above is from the original 2022 build.
+![DocBot BT: repairing a Camera fault while a Viral patient waits in quarantine](docs/media/demo.gif)
+
+Full recording (50 s, WebGL build in Edge): [docs/media/demo.mp4](docs/media/demo.mp4). The player walks to DocBot and checks in two Camera faults and a Viral patient. DocBot fetches the part from storage and repairs it, walks the fixed robot out, and asks to restock for the second Camera. It then runs the virus check on the quarantined patient. The screenshot at the top is from the original 2022 build.
+
+| Check-in panel | Going to storage |
+|---|---|
+| ![](docs/media/checkin.png) | ![](docs/media/going-to-storage.png) |
+| **Out of stock: Restock? Y/N** | **Virus check** |
+| ![](docs/media/restock.png) | ![](docs/media/virus-check.png) |
+
+The HUD panels were laid out in constant pixel size for a large editor window, so they look oversized at small resolutions. The game still plays normally.
 
 ## How to play
 
@@ -202,11 +212,11 @@ My takeaway: the BT made the 3D version manageable. Walking somewhere is just a 
 & "C:\Program Files\Unity\Hub\Editor\2020.3.26f1\Editor\Unity.exe" -batchmode -quit -projectPath Doc-Bot_BT -executeMethod WebGLBuild.Build -logFile -
 ```
 
-Both write a Brotli-compressed build to `webgl/` at the repo root. To serve it locally, see [docs/GUIDE.md](docs/GUIDE.md#run-the-webgl-build-locally).
+Both write a Brotli-compressed build to `webgl/` at the repo root. Commit it, since that is what gets deployed. To serve it locally, see [docs/GUIDE.md](docs/GUIDE.md#run-the-webgl-build-locally).
 
 ## Deploying
 
-[`deploy/deployer.json`](deploy/deployer.json) describes the static WebGL site (type `webgl`, output `webgl/`) for Malcolm's self-hosted deployer. It starts the site on visit and shuts it down when idle. The build is committed because the deploy host has no Unity licence. There are no API keys or environment variables.
+[`deploy/deployer.json`](deploy/deployer.json) describes the static WebGL site (type `webgl`, output `webgl/`) for Malcolm's self-hosted deployer. It starts the site on visit and shuts it down when idle. The build (about 4 to 5 MB, Brotli) is committed in `webgl/` because the deploy host has no Unity licence. Rebuild and recommit it after changing the game. There are no API keys or environment variables.
 
 ## Documentation
 

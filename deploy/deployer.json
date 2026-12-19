@@ -9,5 +9,5 @@
   "health": "/index.html",
   "byo_keys": [],
   "env_needed": [],
-  "notes": "Unity 2020.3.26f1 WebGL, Brotli (.br) files: serve with Content-Encoding: br. The build is committed in webgl/ because the server has no Unity licence; rebuild with Assets/Editor/WebGLBuild.cs (see README). webgl/ is not committed yet: the first build is pending Malcolm's Unity install."
+  "notes": "Unity 2020.3.26f1 WebGL build, committed in webgl/. Build/*.br files are Brotli: serve them with Content-Encoding: br and the inner MIME type (.wasm.br -> application/wasm, .js.br -> application/javascript, .data.br -> application/octet-stream). Rebuild with Assets/Editor/WebGLBuild.cs (see README)."
 }
