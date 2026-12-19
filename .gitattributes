@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Unity WebGL build output is binary
+*.br binary
+*.wasm binary
+*.data binary
