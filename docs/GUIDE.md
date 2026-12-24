@@ -1,5 +1,7 @@
 # Guide: DocBot BT
 
+How to open, play, change, build and host the project. For how it works inside, see [Implementation](IMPLEMENTATION.md).
+
 ## Open the project
 
 1. Install Unity Hub, sign in, and activate a Personal licence (*Preferences → Licenses*).
@@ -13,8 +15,8 @@
 2. Select `Doc_bot` in the Hierarchy. The **Panda Behaviour** inspector shows the tree live: green for succeeded, red for failed, blue for running.
 3. `idle` succeeds and `tree Virus` starts. `moveToPatient` runs while DocBot walks, then `virus` **fails** (it's a camera fault). The `Patient` fallback moves on to `tree BrokenPart`.
 4. `goToStorage` runs, then `checkItem` takes the only Camera (stock 1 → 0) and `repair` rolls.
-5. **Success:** `release` walks the patient out and then *fails* on purpose, so `tree Disposal` runs. `isBroken` fails because the patient was fixed, and the root `repeat` starts the next cycle.
-6. Send another **Camera**. Stock is now 0, so `checkItem` fails and the fallback runs `restockItem`. Press `Y`.
+5. **Success:** `release` walks the patient out and then *fails* on purpose, so `tree Disposal` runs. `isBroken` fails because the patient was fixed, the whole tree fails, and the component's "Repeat Root" option starts it again.
+6. Send another **Camera**. Stock is now 0, so `checkItem` fails and the fallback runs `restockItem`. Press `Y`: stock goes to 3 and stays there, because this repair doesn't take a part.
 7. **Failure** (any repair): `Patient` fails, so `tree Disposal` runs. `isBroken` succeeds, `recycle` waits for `R`/`D`, and `dispose` waits for `Space`.
 
 ## Tutorial: add a task

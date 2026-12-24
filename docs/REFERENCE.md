@@ -1,6 +1,6 @@
 # Reference: DocBot BT
 
-Scripts are in `Doc-Bot_BT/Assets/Script/`; the scene is `Assets/Scenes/Hospital.unity`. The behaviour tree is `Assets/Script/Doc.BT.txt`, and the Panda BT Free runtime is in `Assets/Panda.BT.free/`.
+Scripts are in `Doc-Bot_BT/Assets/Script/`; the scene is `Assets/Scenes/Hospital.unity`. The behaviour tree is `Assets/Script/Doc.BT.txt`, and the Panda BT Free runtime is in `Assets/Panda.BT.free/`. For how these parts work together, see [Architecture](ARCHITECTURE.md) and [Implementation](IMPLEMENTATION.md).
 
 ## Scene objects
 
@@ -19,9 +19,9 @@ The patient tags are `Motor`, `Camera`, `Sensor`, `CPU`, `Virus` (not contagious
 
 | Tree | Structure | Succeeds when |
 |---|---|---|
-| `Root` | `repeat` → `sequence(idle, fallback(sequence(tree Patient, release), tree Disposal))` | never (repeats) |
+| `Root` | `repeat` → `sequence(idle, fallback(sequence(tree Patient, release), tree Disposal))` | never: it loops after a scrapped patient, and fails after a fixed one. The component's "Repeat Root" option then restarts it |
 | `Patient` | `fallback(tree Virus, tree BrokenPart)` | either treatment works |
-| `Virus` | `sequence(moveToPatient, sequence(virus, Wait 2, fallback(selfInfected, sequence(fixSelf, Wait 0.5)), sequence(repairVirus, Wait 1)))` | a virus patient is cured |
+| `Virus` | `sequence(moveToPatient, sequence(virus, Wait 2, sequence(fallback(selfInfected, sequence(fixSelf, Wait 0.5))), sequence(repairVirus, Wait 1)))` | a virus patient is cured |
 | `BrokenPart` | `sequence(checkStatus, sequence(goToStorage, fallback(checkItem, sequence(restockItem, Wait 0.5)), sequence(repair, Wait 1)))` | a part patient is repaired |
 | `Disposal` | `sequence(isBroken, sequence(recycle, Wait 0.5), dispose)` | a dead patient is disposed of |
 
@@ -40,12 +40,12 @@ The patient tags are `Motor`, `Camera`, `Sensor`, `CPU`, `Virus` (not contagious
 | `checkStatus` | A part patient, alive and not yet fixed? Stores its tag in `broken` | Succeed / Fail |
 | `goToStorage` | Walks to `supplyFacility` | Succeed within 0.5 units |
 | `checkItem` | If `Database.<broken> > 0`, takes one | Succeed if in stock, Fail if not |
-| `restockItem` | Shows the Restock panel. `Y`: +3 of `broken`; `N`: the patient dies | Succeed on `Y`, Fail on `N`, running otherwise |
+| `restockItem` | Shows the Restock panel. `Y`: +3 of `broken`, none of which the next repair uses; `N`: the patient dies | Succeed on `Y`, Fail on `N`, running otherwise |
 | `repair` | At the patient, rolls `>= 5` | Succeed: fixed; Fail: dead |
-| `release` | Walks the fixed patient and DocBot to `returnPoint`, then removes the patient | **Fail** on arrival (ends this pass of the root fallback); running while walking |
+| `release` | Sends the fixed patient and DocBot to `returnPoint`. Removes the patient once DocBot is within 2 units | **Fail** on arrival (ends this pass of the root fallback); running while walking |
 | `isBroken` | Did the patient die? | Succeed if dead, Fail if fixed |
-| `recycle` | Walks DocBot and the patient to `recycleFacility` and shows the Recycle panel. `R`: +1 of every other part; `D`: skip | Succeed on either key |
-| `dispose` | Walks to `disposalFacility` and shows "cannot be fixed". `Space` removes the patient | Succeed on `Space` |
+| `recycle` | Sends DocBot and the patient towards `recycleFacility` and shows the Recycle panel at once. `R`: +1 of every other part (all five for a virus patient); `D`: skip | Succeed on either key |
+| `dispose` | Sends both towards `disposalFacility` and shows "cannot be fixed". `Space` removes the patient | Succeed on `Space` |
 
 Helpers: `removePatient()` destroys and dequeues `patientlist[0]`; `changeText(s)` writes the current-task label.
 
